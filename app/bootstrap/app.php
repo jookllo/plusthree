@@ -22,6 +22,12 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // The Jaribu preview adds a shared password on top of its admin login.
         $middleware->web(append: [ProtectStaging::class]);
+
+        // The banner is hidden by a plain cookie the browser can also set.
+        $middleware->encryptCookies(except: ['plusthree_newsletter_seen']);
+
+        // RFC 8058 one-click unsubscribe: mailbox providers send no CSRF token.
+        $middleware->validateCsrfTokens(except: ['newsletter/unsubscribe/*/one-click']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -169,6 +169,15 @@ docker run --rm -p 8081:80 \
 
 Then open `http://127.0.0.1:8081/`. On Linux, `host.docker.internal` requires `--add-host=host.docker.internal:host-gateway`.
 
+## 8a. Newsletter
+
+- **Sender:** the default is `newsletter@plusthree.io`; the domain must already be verified in Resend. No mailbox is needed. Override with `NEWSLETTER_FROM` if the owner wants another local part.
+- **Delivery:** production batches through the Resend API, 100 recipients per request, because there is no queue worker. Confirmation and test emails go through the configured Laravel mailer.
+- **UAT:** keep `NEWSLETTER_ALLOW_REAL_SENDS=false`; the panel then shows **Send test** only. Set `NEWSLETTER_TEST_ADDRESS` to the owner's real inbox for those tests. `MAIL_MAILER=log` keeps everything out of a real mailbox until a Resend key is added.
+- **Migrations:** `subscribers`, `newsletters` and `newsletter_deliveries`. Dokploy does not run migrations; run `php artisan migrate --force` in the container after deploying this change.
+- **Never copy** the production `subscribers`, `messages` or `users` tables into the preview. Copy public content only.
+- Double opt-in is deliberate: a banner signup creates a pending row and sends a confirmation link; only confirmed addresses receive an issue.
+
 ## 9. Preview copy (Jaribu)
 
 The preview runs as a second Dokploy application rather than a second copy of production.

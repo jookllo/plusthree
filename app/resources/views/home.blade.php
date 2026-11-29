@@ -132,7 +132,7 @@
                         </article>
                     @endforeach
 
-                    <p class="listing-footnote"><a href="{{ route('blog.index') }}">All career advice</a></p>
+                    <p class="listing-footnote"><a href="{{ route('blog.index') }}">All posts</a></p>
                 @else
                     <div class="empty-state">
                         <h3>No guides published yet.</h3>

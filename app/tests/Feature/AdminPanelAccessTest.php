@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Article;
+use App\Models\Newsletter;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -31,6 +32,40 @@ class AdminPanelAccessTest extends TestCase
         $admin->forceFill(['is_admin' => true])->save();
 
         $this->actingAs($admin)->get('/mdosi')->assertOk();
+    }
+
+    public function test_the_audience_resources_need_an_admin(): void
+    {
+        $this->get('/mdosi/subscribers')->assertRedirect('/mdosi/login');
+        $this->get('/mdosi/newsletters')->assertRedirect('/mdosi/login');
+
+        $user = User::factory()->create();
+        $this->actingAs($user)->get('/mdosi/subscribers')->assertForbidden();
+        $this->actingAs($user)->get('/mdosi/newsletters')->assertForbidden();
+
+        $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+
+        $this->actingAs($admin)->get('/mdosi/subscribers')->assertOk();
+        $this->actingAs($admin)->get('/mdosi/newsletters')->assertOk();
+    }
+
+    public function test_the_newsletter_composer_and_subscriber_screens_render(): void
+    {
+        $admin = User::factory()->create();
+        $admin->forceFill(['is_admin' => true])->save();
+
+        $newsletter = Newsletter::create([
+            'subject' => 'Draft issue',
+            'template' => 'digest',
+        ]);
+
+        $this->actingAs($admin)->get('/mdosi/newsletters/create')->assertOk();
+        $this->actingAs($admin)->get('/mdosi/newsletters/'.$newsletter->id.'/edit')
+            ->assertOk()
+            ->assertSee('Send test')
+            ->assertSee('Preview');
+        $this->actingAs($admin)->get('/mdosi/subscribers/create')->assertOk();
     }
 
     public function test_the_default_admin_path_stays_unused(): void

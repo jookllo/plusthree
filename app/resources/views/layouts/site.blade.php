@@ -26,7 +26,12 @@
                 data-website-id="{{ config('analytics.website_id') }}"></script>
     @endif
 </head>
-<body>
+@php
+    $showNewsletterBanner = ! request()->cookie(\App\Http\Controllers\NewsletterController::COOKIE)
+        && ! request()->routeIs('newsletter.*')
+        && ! request()->routeIs('*.preview');
+@endphp
+<body @class(['has-newsletter-banner' => $showNewsletterBanner])>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="brand-line" aria-hidden="true"></div>
 <header class="masthead wrap">
@@ -56,9 +61,19 @@
     </nav>
     <a class="nav-note" href="{{ route('employers.show') }}">For employers</a>
 </header>
+
+@if (session('newsletter_status'))
+    <p class="newsletter-flash wrap" role="status">{{ session('newsletter_status') }}</p>
+@endif
+
 <main id="main">
     @yield('content')
 </main>
+
+@if ($showNewsletterBanner)
+    @include('partials.newsletter-banner')
+@endif
+
 <footer class="wrap footer">
     <div class="footer-left">
         <a href="{{ route('home') }}" class="footer-brand">plusthree</a>

@@ -6,6 +6,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\EmployerEnquiryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobListingController;
+use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +34,22 @@ Route::get('/jobs/{slug}/preview', [JobListingController::class, 'preview'])
     ->middleware('signed')
     ->name('jobs.preview');
 Route::get('/jobs/{slug}', [JobListingController::class, 'show'])->name('jobs.show');
+
+// Newsletter signup and double opt-in. The one-click unsubscribe endpoint is
+// called by mailbox providers without a session, so it bypasses CSRF.
+Route::post('/newsletter', [NewsletterController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('newsletter.store');
+Route::post('/newsletter/dismiss', [NewsletterController::class, 'dismiss'])
+    ->name('newsletter.dismiss');
+Route::get('/newsletter/confirm/{token}', [NewsletterController::class, 'confirm'])
+    ->name('newsletter.confirm');
+Route::get('/newsletter/unsubscribe/{token}', [NewsletterController::class, 'unsubscribeForm'])
+    ->name('newsletter.unsubscribe');
+Route::post('/newsletter/unsubscribe/{token}', [NewsletterController::class, 'unsubscribe'])
+    ->name('newsletter.unsubscribe.submit');
+Route::post('/newsletter/unsubscribe/{token}/one-click', [NewsletterController::class, 'oneClickUnsubscribe'])
+    ->name('newsletter.unsubscribe.one-click');
 
 // Employer enquiries are stored for the panel inbox, never emailed on submit.
 Route::get('/for-employers', [EmployerEnquiryController::class, 'show'])->name('employers.show');
