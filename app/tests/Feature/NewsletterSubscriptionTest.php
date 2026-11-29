@@ -16,7 +16,7 @@ class NewsletterSubscriptionTest extends TestCase
     public function test_the_banner_appears_on_public_pages(): void
     {
         $this->get('/')->assertOk()
-            ->assertSee('newsletter-banner', false)
+            ->assertSee('newsletter-dialog', false)
             ->assertSee('Jobs, fellowships and advice, once a week.');
     }
 
@@ -25,7 +25,7 @@ class NewsletterSubscriptionTest extends TestCase
         $this->withCookie('plusthree_newsletter_seen', '1')
             ->get('/')
             ->assertOk()
-            ->assertDontSee('newsletter-banner', false);
+            ->assertDontSee('newsletter-dialog', false);
     }
 
     public function test_a_signup_creates_a_pending_subscriber_and_sends_a_confirmation(): void

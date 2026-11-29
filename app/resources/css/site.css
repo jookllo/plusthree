@@ -416,34 +416,31 @@ h1,h2{text-wrap:balance}
 /* ---- Draft preview notice ---------------------------------------------- */
 .preview-banner{margin:0 0 20px;padding:12px 16px;background:var(--gold);border-left:4px solid var(--ink);font-size:14px;font-weight:bold;color:var(--ink)}
 
-/* ---- Newsletter banner and unsubscribe page ----------------------------- */
-.newsletter-banner{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink);color:var(--paper);border-top:4px solid var(--gold);box-shadow:0 -10px 34px rgba(17,26,53,.22);max-height:85vh;overflow:auto}
-.newsletter-banner-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:12px 28px;align-items:center;padding-block:16px}
-.newsletter-kicker{margin:0 0 4px;font-size:10px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
-.newsletter-banner h2{font-family:var(--editorial);font-weight:normal;font-size:clamp(20px,2.5vw,26px);line-height:1.2;letter-spacing:-.3px}
-.newsletter-banner-copy p:last-child{margin-top:6px;font-size:13px;line-height:1.5;color:#d7dceb}
-.newsletter-banner-form{display:flex;gap:8px;align-items:stretch;min-width:0}
-.newsletter-banner-form input[type=email]{flex:1;min-width:0;min-height:52px;padding:0 14px;border:1px solid var(--rule);background:var(--white);color:var(--ink)}
-.newsletter-banner .button{min-height:52px;padding:0 18px;background:var(--gold);border-color:var(--gold);color:var(--ink);white-space:nowrap}
-.newsletter-banner .button:hover{background:var(--paper);border-color:var(--paper)}
-.newsletter-dismiss-form{justify-self:end}
-.newsletter-dismiss{background:none;border:0;padding:8px;color:var(--paper);font-size:13px;text-decoration:underline;text-underline-offset:4px}
-.newsletter-dismiss:hover{color:var(--gold)}
+/* ---- Newsletter dialog and unsubscribe page ----------------------------- */
+.newsletter-dialog{width:min(460px,calc(100% - 32px));max-height:calc(100vh - 32px);margin:auto;padding:0;border:1px solid var(--rule);background:var(--white);color:var(--ink);box-shadow:0 26px 80px rgba(17,26,53,.38)}
+.newsletter-dialog::backdrop{background:rgba(17,26,53,.58)}
+.newsletter-dialog-inner{position:relative;padding:32px 34px 26px;border-top:5px solid var(--gold)}
+.newsletter-dialog-close{position:absolute;top:10px;right:12px;display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:0;background:none;color:var(--muted);font-size:26px;line-height:1}
+.newsletter-dialog-close:hover{color:var(--ink)}
+.newsletter-kicker{margin:0 0 6px;font-size:10px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:var(--red)}
+.newsletter-dialog h2{font-family:var(--editorial);font-weight:normal;font-size:clamp(25px,4vw,31px);line-height:1.15;letter-spacing:-.4px}
+.newsletter-dialog-lede{margin-top:12px;font-size:15px;line-height:1.6;color:var(--muted)}
+.newsletter-dialog-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:22px}
+.newsletter-dialog-form input[type=email]{min-width:0;min-height:52px;padding:0 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.newsletter-dialog .button{min-height:52px;padding:0 20px;white-space:nowrap}
+.newsletter-dialog-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin-top:16px;font-size:11px;line-height:1.5;color:var(--muted)}
+.newsletter-later{padding:0;border:0;background:none;color:var(--ink);font-size:13px;text-decoration:underline;text-underline-offset:4px}
 .newsletter-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.newsletter-error{margin:0 0 12px;font-size:13px;font-weight:bold;color:#ffd9d4}
+.newsletter-error{margin-top:10px;font-size:13px;font-weight:bold;color:var(--red)}
+.newsletter-dialog[open]{animation:newsletter-in .22s ease-out}
+@keyframes newsletter-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:520px){
+  .newsletter-dialog-inner{padding:28px 22px 22px}
+  .newsletter-dialog-form{grid-template-columns:minmax(0,1fr)}
+  .newsletter-dialog .button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.newsletter-dialog[open]{animation:none}}
 .newsletter-flash{margin-block:22px 0;padding:12px 16px;border-left:4px solid var(--green);background:var(--pale-green);color:var(--ink);font-size:14px;font-weight:bold}
 .newsletter-unsubscribe{padding-block:38px 56px;max-width:640px}
 .newsletter-unsubscribe p{margin-bottom:18px;font-size:17px;line-height:1.6}
 .newsletter-keep{margin-left:18px;font-size:14px}
-body.has-newsletter-banner{padding-bottom:150px}
-@media(max-width:700px){
-  .newsletter-banner-inner{grid-template-columns:minmax(0,1fr);padding-block:12px;gap:8px}
-  .newsletter-banner h2{font-size:19px}
-  .newsletter-banner-copy p:last-child{display:none}
-  .newsletter-banner-form{flex-direction:row}
-  .newsletter-banner-form input[type=email]{min-height:48px}
-  .newsletter-banner .button{width:auto;min-height:48px;padding:0 16px}
-  .newsletter-dismiss-form{justify-self:start}
-  .newsletter-dismiss{padding:2px 0}
-  body.has-newsletter-banner{padding-bottom:210px}
-}

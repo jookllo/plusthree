@@ -27,11 +27,11 @@
     @endif
 </head>
 @php
-    $showNewsletterBanner = ! request()->cookie(\App\Http\Controllers\NewsletterController::COOKIE)
+    $showNewsletterPopup = ! request()->cookie(\App\Http\Controllers\NewsletterController::COOKIE)
         && ! request()->routeIs('newsletter.*')
         && ! request()->routeIs('*.preview');
 @endphp
-<body @class(['has-newsletter-banner' => $showNewsletterBanner])>
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="brand-line" aria-hidden="true"></div>
 <header class="masthead wrap">
@@ -70,8 +70,8 @@
     @yield('content')
 </main>
 
-@if ($showNewsletterBanner)
-    @include('partials.newsletter-banner')
+@if ($showNewsletterPopup)
+    @include('partials.newsletter-popup')
 @endif
 
 <footer class="wrap footer">
