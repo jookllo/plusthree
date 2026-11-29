@@ -18,7 +18,7 @@ return [
 
     'from_name' => env('NEWSLETTER_FROM_NAME', 'Plusthree'),
 
-    'reply_to' => env('NEWSLETTER_REPLY_TO', env('MAIL_FROM_ADDRESS')),
+    'reply_to' => env('NEWSLETTER_REPLY_TO', env('SEO_CONTACT_EMAIL', 'info@plusthree.io')),
 
     // A public URL so preview emails behind a password still show the logo.
     'logo_url' => env('NEWSLETTER_LOGO_URL', 'https://plusthree.io/images/plusthree-logo.png'),

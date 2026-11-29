@@ -118,7 +118,7 @@ class NewslettersTable
                     ->label('Send to')
                     ->email()
                     ->required()
-                    ->default(fn (): ?string => config('newsletter.test_address') ?: auth()->user()?->email)
+                    ->default(fn (): ?string => config('newsletter.test_address'))
                     ->helperText('One copy, marked as a test. Nothing is recorded as a subscriber.'),
             ])
             ->action(function (Newsletter $record, array $data): void {
