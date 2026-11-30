@@ -132,6 +132,23 @@ class NewsletterSubscriptionTest extends TestCase
         $this->assertNotNull($subscriber->fresh()->unsubscribed_at);
     }
 
+    public function test_a_subscriber_can_be_put_back_to_pending(): void
+    {
+        $subscriber = Subscriber::create([
+            'email' => 'reader@example.com',
+            'status' => SubscriberStatus::Confirmed,
+        ]);
+
+        $this->assertNotNull($subscriber->confirmed_at);
+
+        $subscriber->markPending();
+
+        $subscriber = $subscriber->fresh();
+        $this->assertSame(SubscriberStatus::Pending, $subscriber->status);
+        $this->assertNull($subscriber->confirmed_at);
+        $this->assertNull($subscriber->unsubscribed_at);
+    }
+
     public function test_one_click_unsubscribe_works_without_a_session(): void
     {
         $subscriber = Subscriber::create([

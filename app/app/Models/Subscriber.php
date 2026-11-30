@@ -85,6 +85,19 @@ class Subscriber extends Model
         ])->save();
     }
 
+    /**
+     * Put a row back into double opt-in, e.g. after an import or a mistaken
+     * manual confirmation. The existing token still confirms it.
+     */
+    public function markPending(): void
+    {
+        $this->forceFill([
+            'status' => SubscriberStatus::Pending,
+            'confirmed_at' => null,
+            'unsubscribed_at' => null,
+        ])->save();
+    }
+
     public function unsubscribe(): void
     {
         $this->forceFill([
