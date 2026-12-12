@@ -171,6 +171,8 @@ Then open `http://127.0.0.1:8081/`. On Linux, `host.docker.internal` requires `-
 
 ## 8a. Newsletter
 
+> `NEWSLETTER_PAUSED` defaults to true: the signup dialog and route are off. Set it to false only when resuming.
+
 > **Paused 12 December 2026.** Do not enable Resend or send from Jaribu until the owner resumes the work. Delivery was never enabled there; the build is on the `jaribu` branch and the Trello card is `Newsletter (paused)` in Ideas.
 
 - **Sender:** the default is `newsletter@plusthree.io`; the domain must already be verified in Resend. No mailbox is needed. Override with `NEWSLETTER_FROM` if the owner wants another local part.
@@ -179,6 +181,11 @@ Then open `http://127.0.0.1:8081/`. On Linux, `host.docker.internal` requires `-
 - **Migrations:** `subscribers`, `newsletters` and `newsletter_deliveries`. Dokploy does not run migrations; run `php artisan migrate --force` in the container after deploying this change.
 - **Never copy** the production `subscribers`, `messages` or `users` tables into the preview. Copy public content only.
 - Double opt-in is deliberate: a banner signup creates a pending row and sends a confirmation link; only confirmed addresses receive an issue.
+
+## 8b. Seasonal theme and public pages
+
+- `HOLIDAY_THEME` is unset by default: the ribbon and footer note run automatically from 1 December to 6 January (Africa/Nairobi). Set `true` to force them or `false` to hide them. No build step is needed.
+- `/faq` and `/report` are static pages linked from the About accordion and the footer. Reporting is `noindex` and stays out of the sitemap until it carries real results; FAQ is indexable.
 
 ## 9. Preview copy (Jaribu)
 

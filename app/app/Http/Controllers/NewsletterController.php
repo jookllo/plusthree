@@ -24,6 +24,13 @@ class NewsletterController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        if (config('newsletter.paused')) {
+            return redirect()->back()->with(
+                'newsletter_status',
+                'The newsletter is paused. Please check back later.',
+            );
+        }
+
         if (filled($request->input('website'))) {
             // Honeypot: answer like a success so bots do not learn anything.
             return $this->subscribed('Check your inbox to confirm.');

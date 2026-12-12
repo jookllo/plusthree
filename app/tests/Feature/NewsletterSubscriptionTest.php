@@ -28,6 +28,19 @@ class NewsletterSubscriptionTest extends TestCase
             ->assertDontSee('newsletter-dialog', false);
     }
 
+    public function test_a_paused_newsletter_hides_the_dialog_and_blocks_signups(): void
+    {
+        config(['newsletter.paused' => true]);
+
+        $this->get('/')->assertOk()->assertDontSee('newsletter-dialog', false);
+
+        $this->post('/newsletter', ['email' => 'reader@example.com'])
+            ->assertRedirect()
+            ->assertSessionHas('newsletter_status', 'The newsletter is paused. Please check back later.');
+
+        $this->assertDatabaseCount('subscribers', 0);
+    }
+
     public function test_a_signup_creates_a_pending_subscriber_and_sends_a_confirmation(): void
     {
         Mail::fake();

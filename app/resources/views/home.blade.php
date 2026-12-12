@@ -145,12 +145,87 @@
 
     <section class="about-band" id="about">
         <div class="wrap about-grid">
-            <h2>African talent.<br>Global possibility.</h2>
-            <div>
-                <p>Plusthree brings job discovery and practical career advice together, so your next step starts with the information you need.</p>
+            <div class="about-intro">
+                <h2>African talent.<br>Global possibility.</h2>
                 <p class="tagline">WHERE AFRICA’S GEMS MEET GLOBAL WORK.</p>
             </div>
+            <div class="about-story">
+                <p>Plusthree is an Africa-focused opportunity access and talent intelligence platform connecting African professionals with the global social impact ecosystem.</p>
+                <p class="about-hint">Open a section to read our story, what we do, our principles, and our vision.</p>
+            </div>
         </div>
+    </section>
+
+    <section class="wrap about-detail" aria-label="About plusthree">
+        <div class="about-dropdowns">
+            <details class="about-dropdown" id="who-we-are">
+                <summary>Who we are</summary>
+                <div class="about-dropdown-body">
+                    <blockquote class="about-quote">
+                        <p>“We believe that talent is universal, but access to opportunity is not.”</p>
+                    </blockquote>
+                    <p>Founded by an African social impact professional with over 15 years of sector experience, Plusthree was established to democratize access to opportunity information and increase the visibility of African talent within the global social impact ecosystem.</p>
+                    <p>Across Africa, highly skilled professionals often miss out on opportunities not because they lack qualifications or experience, but because information does not reach them, professional networks are inaccessible, or recruitment platforms do not adequately account for their geographical realities. Plusthree exists to help close this gap.</p>
+                </div>
+            </details>
+
+            <details class="about-dropdown" id="what-we-do">
+                <summary>What we do</summary>
+                <div class="about-dropdown-body">
+                    <div class="about-doing-grid">
+                        <div>
+                            <h3>We curate</h3>
+                            <p>Global, regional and local opportunities accessible to African talent, with a focus on the social impact ecosystem: employment, consultancies, fellowships, internships, board appointments, funding and professional development.</p>
+                        </div>
+                        <div>
+                            <h3>We review</h3>
+                            <p>Opportunities for relevance, geographical eligibility and accessibility to Africa-based professionals. Where possible, we prioritize organizations with a demonstrated openness to recruiting African talent.</p>
+                        </div>
+                        <div>
+                            <h3>We commit</h3>
+                            <p>To keeping access to opportunity information free, and to strengthening connections between African talent and the organizations looking to recruit, build partnerships and deliver meaningful impact.</p>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="about-dropdown" id="guiding-principles">
+                <summary>Guiding principles</summary>
+                <div class="about-dropdown-body">
+                    <ul class="about-principles">
+                        <li><strong>Equity of access</strong> Information should not be reserved for those with established networks.</li>
+                        <li><strong>African talent visibility</strong> African professionals are globally competitive talent.</li>
+                        <li><strong>Quality over quantity</strong> Opportunities should be relevant, credible and accessible.</li>
+                        <li><strong>Human-centered technology</strong> Technology should support human judgment.</li>
+                        <li><strong>Integrity and transparency</strong> Be clear about selection and services.</li>
+                        <li><strong>Dignity in recruitment</strong> Assess capability, potential and experience without unnecessary barriers.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="about-dropdown" id="vision-and-mission">
+                <summary>Vision and mission</summary>
+                <div class="about-dropdown-body">
+                    <div class="about-vision-grid">
+                        <div>
+                            <h3>Vision</h3>
+                            <p>A world in which African talent has equitable access to global opportunities, professional networks and platforms for influence.</p>
+                        </div>
+                        <div>
+                            <h3>Mission</h3>
+                            <p>To democratize access to opportunity information, connect African talent with the global social impact ecosystem, and support organizations in accessing the skills, networks and intelligence they need to deliver impact.</p>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <nav class="page-links" aria-label="More about plusthree">
+            <ul>
+                <li><a href="{{ route('faq') }}">Frequently asked questions</a></li>
+                <li><a href="{{ route('report') }}">Our reporting</a></li>
+            </ul>
+        </nav>
     </section>
 
     <section class="wrap publishing" id="publishing">

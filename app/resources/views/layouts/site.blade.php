@@ -27,12 +27,26 @@
     @endif
 </head>
 @php
-    $showNewsletterPopup = ! request()->cookie(\App\Http\Controllers\NewsletterController::COOKIE)
+    $showNewsletterPopup = ! config('newsletter.paused')
+        && ! request()->cookie(\App\Http\Controllers\NewsletterController::COOKIE)
         && ! request()->routeIs('newsletter.*')
         && ! request()->routeIs('*.preview');
+    $holidayActive = \App\Support\Holiday::isActive();
+    $holidayGreeting = trim((string) config('holiday.greeting', ''));
+    $holidayNote = trim((string) config('holiday.note', ''));
 @endphp
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+@if ($holidayActive && $holidayGreeting !== '')
+    <p class="holiday-ribbon">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true" focusable="false">
+            <path d="M12 2v20M4.93 6.93l14.14 10.14M19.07 6.93L4.93 17.07"/>
+        </svg>
+        <span>{{ $holidayGreeting }}</span>
+    </p>
+@endif
 <div class="brand-line" aria-hidden="true"></div>
 <header class="masthead wrap">
     <a class="brand" href="{{ route('home') }}" aria-label="Plusthree home">
@@ -52,12 +66,22 @@
             $onOther = request()->routeIs('jobs.other')
                 || in_array($filters['type'] ?? null, \App\Enums\EmploymentType::otherOpportunityValues(), true);
             $onBlog = request()->routeIs('blog.*');
+            $onAbout = request()->routeIs('faq') || request()->routeIs('report');
         @endphp
         <a href="{{ route('jobs.index') }}" @class(['active' => $onJobs]) @if ($onJobs) aria-current="page" @endif>Jobs</a>
         <a href="{{ route('jobs.fellowships') }}" @class(['active' => $onFellowships]) @if ($onFellowships) aria-current="page" @endif>Fellowships</a>
         <a href="{{ route('jobs.other') }}" @class(['active' => $onOther]) @if ($onOther) aria-current="page" @endif>Other opportunities</a>
         <a href="{{ route('blog.index') }}" @class(['active' => $onBlog]) @if ($onBlog) aria-current="page" @endif>Blog</a>
-        <a href="{{ route('home') }}#about">About plusthree</a>
+        <details class="nav-about">
+            <summary @class(['active' => $onAbout])>About plusthree</summary>
+            <ul class="nav-about-menu">
+                <li><a href="{{ route('home') }}#who-we-are">Who we are</a></li>
+                <li><a href="{{ route('home') }}#what-we-do">What we do</a></li>
+                <li><a href="{{ route('home') }}#guiding-principles">Guiding principles</a></li>
+                <li><a href="{{ route('home') }}#vision-and-mission">Vision and mission</a></li>
+                <li><a href="{{ route('faq') }}">FAQ</a></li>
+            </ul>
+        </details>
     </nav>
     <a class="nav-note" href="{{ route('employers.show') }}">For employers</a>
 </header>
@@ -78,6 +102,11 @@
     <div class="footer-left">
         <a href="{{ route('home') }}" class="footer-brand">plusthree</a>
         <p>© {{ date('Y') }} Plusthree</p>
+        <p class="footer-links">
+            <a href="{{ route('faq') }}">FAQ</a>
+            <span aria-hidden="true">·</span>
+            <a href="{{ route('report') }}">Our reporting</a>
+        </p>
     </div>
 
     {{-- The owner asked for the address as an icon rather than a sentence; the
@@ -93,6 +122,38 @@
     </a>
 
     <a class="footer-back" href="#main">Back to top</a>
+
+    @if ($holidayActive && $holidayNote !== '')
+        <p class="holiday-note">{{ $holidayNote }}</p>
+    @endif
 </footer>
+
+<script>
+    (function () {
+        var about = document.querySelector('.nav-about');
+
+        if (about) {
+            about.querySelectorAll('.nav-about-menu a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    about.removeAttribute('open');
+                });
+            });
+        }
+
+        function openAboutSection() {
+            var id = window.location.hash.replace('#', '');
+            if (!id) {
+                return;
+            }
+            var target = document.getElementById(id);
+            if (target && target.tagName === 'DETAILS') {
+                target.open = true;
+            }
+        }
+
+        window.addEventListener('hashchange', openAboutSection);
+        openAboutSection();
+    })();
+</script>
 </body>
 </html>

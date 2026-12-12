@@ -14,6 +14,10 @@ return [
     |
     */
 
+    // The signup dialog and the signup route are off while the owner has the
+    // newsletter paused. Set NEWSLETTER_PAUSED=false to resume.
+    'paused' => filter_var(env('NEWSLETTER_PAUSED', true), FILTER_VALIDATE_BOOLEAN),
+
     'from' => env('NEWSLETTER_FROM', 'newsletter@plusthree.io'),
 
     'from_name' => env('NEWSLETTER_FROM_NAME', 'Plusthree'),

@@ -444,3 +444,88 @@ h1,h2{text-wrap:balance}
 .newsletter-unsubscribe{padding-block:38px 56px;max-width:640px}
 .newsletter-unsubscribe p{margin-bottom:18px;font-size:17px;line-height:1.6}
 .newsletter-keep{margin-left:18px;font-size:14px}
+
+/* ---- Holiday theme (config/holiday.php; body.holiday when active) ------- */
+/* Slim navy ribbon above the brand line: ivory text on navy, a gold
+   snowflake, and a faint repeating dot/star motif. No motion. */
+.holiday-ribbon{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:8px 16px;background-color:var(--ink);background-image:radial-gradient(rgba(251,247,240,.16) 1px,rgba(251,247,240,0) 1.6px);background-size:22px 22px;color:var(--paper);font-size:13px;line-height:1.45;text-align:center}
+.holiday-ribbon svg{flex:0 0 auto;color:var(--gold)}
+.holiday-ribbon span{overflow-wrap:break-word;min-width:0}
+.holiday-note{grid-column:1/-1;padding-top:14px;border-top:1px solid var(--rule);color:var(--muted);font-size:13px;line-height:1.6;text-align:center;overflow-wrap:break-word}
+@media(max-width:700px){.holiday-ribbon{padding:8px 12px}
+.holiday-note{padding-top:12px}
+}
+
+/* ---- FAQ page ----------------------------------------------------------- */
+.faq-page{max-width:900px}
+.faq-intro{max-width:70ch;margin:0 0 28px;color:var(--muted);font-size:17px;line-height:1.65}
+.faq-group{margin-top:30px}
+.faq-list{border-top:2px solid var(--ink)}
+.faq-item{border-bottom:1px solid var(--rule)}
+.faq-item summary{position:relative;width:100%;padding:17px 34px 17px 0;font-weight:bold;font-size:17px;line-height:1.4;cursor:pointer;list-style:none;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';position:absolute;right:0;top:11px;font-size:24px;font-weight:normal;color:var(--red);line-height:1}
+.faq-item[open] summary::after{content:'−'}
+.faq-item p{max-width:72ch;padding:0 0 18px;color:var(--muted);line-height:1.65}
+.faq-cta{margin-top:44px;padding-top:24px;border-top:2px solid var(--ink)}
+.faq-cta h2{font-family:var(--editorial);font-weight:normal;font-size:28px;margin-bottom:8px}
+.faq-cta p{color:var(--muted);margin-bottom:16px}
+.faq-cta .faq-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.faq-cta .button{display:inline-flex;min-height:56px;padding:0 20px}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:4px;font-size:13px}
+
+/* ---- About accordion and Reports --------------------------------------- */
+.about-hint{margin-top:10px;font-size:13px;line-height:1.55;color:#d7dceb}
+.about-detail{padding-block:0 8px}
+.about-dropdowns{max-width:900px;margin-inline:auto;border-top:2px solid var(--ink)}
+.about-dropdown{border-bottom:1px solid var(--rule)}
+.about-dropdown summary{position:relative;width:100%;padding:18px 36px 18px 0;font-family:var(--editorial);font-weight:normal;font-size:24px;line-height:1.25;cursor:pointer;list-style:none;color:var(--ink)}
+.about-dropdown summary::-webkit-details-marker{display:none}
+.about-dropdown summary::after{content:'+';position:absolute;right:0;top:14px;color:var(--red);font-size:24px;line-height:1}
+.about-dropdown[open] summary::after{content:'−'}
+.about-dropdown-body{padding:0 0 22px;color:var(--muted);font-size:15px;line-height:1.7}
+.about-dropdown-body>p{max-width:72ch}
+.about-dropdown-body p+p{margin-top:12px}
+.about-quote{margin:0 0 18px;padding:2px 0 2px 18px;border-left:4px solid var(--gold);font-family:var(--editorial);font-size:20px;line-height:1.45;color:var(--ink)}
+.about-quote p{margin:0;max-width:none}
+.about-doing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.about-doing-grid h3,.about-vision-grid h3{margin-bottom:6px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--red)}
+.about-doing-grid p,.about-vision-grid p{max-width:34ch;font-size:14px;line-height:1.65;color:var(--muted)}
+.about-vision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.about-vision-grid p{max-width:46ch}
+.about-principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin:0;padding:0;list-style:none}
+.about-principles li{padding-top:10px;border-top:1px solid var(--rule);font-size:14px;line-height:1.55;color:var(--muted)}
+.about-principles strong{display:block;margin-bottom:2px;color:var(--ink);font-size:14px}
+.about-detail .page-links{max-width:900px;margin-inline:auto}
+@media(max-width:700px){
+  .about-doing-grid,.about-vision-grid,.about-principles{grid-template-columns:minmax(0,1fr)}
+  .about-dropdown summary{font-size:21px}
+}
+
+.report-page{max-width:900px}
+.report-areas{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:0 28px;margin:0 0 28px;border-top:2px solid var(--ink)}
+.report-areas dt{padding:14px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.45}
+.report-areas dd{margin:0;padding:14px 0;border-bottom:1px solid var(--rule);color:var(--muted);font-size:15px;line-height:1.6}
+.report-areas dd p{margin:0}
+.report-areas + h2{margin-top:38px}
+@media(max-width:700px){
+  .report-areas{grid-template-columns:minmax(0,1fr)}
+  .report-areas dt{padding-bottom:2px;border-bottom:0}
+  .report-areas dd{padding-top:0}
+}
+
+/* ---- Header About dropdown --------------------------------------------- */
+.nav-about{position:relative;align-self:stretch;display:flex;align-items:center}
+.nav-about>summary{position:relative;display:inline-flex;align-items:center;gap:7px;list-style:none;cursor:pointer;color:var(--ink);font-size:15px;padding:40px 0 32px;border-bottom:3px solid var(--transparent);white-space:nowrap}
+.nav-about>summary::-webkit-details-marker{display:none}
+.nav-about>summary::after{content:'';width:6px;height:6px;margin-top:-3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.nav-about>summary:hover,.nav-about[open]>summary{border-color:var(--red)}
+.nav-about[open]>summary::after{margin-top:2px;transform:rotate(-135deg)}
+.nav-about-menu{position:absolute;top:calc(100% - 4px);right:0;z-index:70;min-width:230px;margin:0;padding:8px 0;list-style:none;background:var(--white);border:1px solid var(--ink);box-shadow:0 16px 34px rgba(17,26,53,.18)}
+.nav-about .nav-about-menu a{display:block;padding:10px 16px;border:0;font-size:14px;line-height:1.35;white-space:normal}
+.nav-about .nav-about-menu a:hover{background:var(--paper);border-color:transparent;text-decoration:none}
+@media(max-width:700px){
+  .nav-about>summary{padding:8px 0 14px;font-size:13px}
+  .nav-about-menu{right:0;min-width:210px}
+}
+@media(max-width:390px){.nav-about>summary{font-size:12px}}
