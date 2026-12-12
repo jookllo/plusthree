@@ -171,6 +171,8 @@ Then open `http://127.0.0.1:8081/`. On Linux, `host.docker.internal` requires `-
 
 ## 8a. Newsletter
 
+> **Paused 12 December 2026.** Do not enable Resend or send from Jaribu until the owner resumes the work. Delivery was never enabled there; the build is on the `jaribu` branch and the Trello card is `Newsletter (paused)` in Ideas.
+
 - **Sender:** the default is `newsletter@plusthree.io`; the domain must already be verified in Resend. No mailbox is needed. Override with `NEWSLETTER_FROM` if the owner wants another local part.
 - **Delivery:** production batches through the Resend API, 100 recipients per request, because there is no queue worker. Confirmation and test emails go through the configured Laravel mailer.
 - **UAT:** keep `NEWSLETTER_ALLOW_REAL_SENDS=false`; the panel then shows **Send test** only. Set `NEWSLETTER_TEST_ADDRESS` to the owner's real inbox for those tests. `MAIL_MAILER=log` keeps everything out of a real mailbox until a Resend key is added.

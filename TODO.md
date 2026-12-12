@@ -2,6 +2,10 @@
 
 Last updated: 17 November 2026. Ordered by what to do next, not by topic. Scope detail and acceptance criteria live in [README.md](README.md) and [ROADMAP.md](ROADMAP.md).
 
+## Paused
+
+- **Newsletter — paused 12 December 2026.** Built on Jaribu: signup dialog, double opt-in, subscribers with bulk status actions, digest/freeform templates, unsubscribe and delivery records. It does **not** deliver: Jaribu uses `MAIL_MAILER=log` and has no `RESEND_API_KEY`. Do not enable Resend or send until the owner resumes it. Resume with a sending-only Resend key, the email delivery log (sent / logged / failed), one real test, then merge `jaribu` -> `main` and run migrations on production. Two staging signups (`hokello30@gmail.com`, `rarriw@gmail.com`) are still pending from the first test.
+
 ## Before anything else
 
 1. [x] **Deploy to Dokploy.** Live at `https://plusthree.io`: MySQL service `plusthree-db`, environment configured, domain moved from port 3000 to 80, `plusthree-uploads` volume mounted at `/var/www/html/storage/app/public`, migrations run, owner account created.
