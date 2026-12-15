@@ -30,6 +30,10 @@ final class NewsletterDelivery
      */
     public static function sendTest(Newsletter $newsletter, string $address): void
     {
+        if (config('newsletter.paused')) {
+            throw new RuntimeException('The newsletter is paused.');
+        }
+
         $subscriber = new Subscriber([
             'email' => $address,
             'token' => Str::random(48),
@@ -43,6 +47,10 @@ final class NewsletterDelivery
      */
     public static function sendToSubscribers(Newsletter $newsletter): array
     {
+        if (config('newsletter.paused')) {
+            throw new RuntimeException('The newsletter is paused.');
+        }
+
         if (! config('newsletter.allow_real_sends')) {
             throw new RuntimeException('Sending to the list is disabled on this environment. Use “Send test” instead.');
         }

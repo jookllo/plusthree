@@ -113,6 +113,7 @@ class NewslettersTable
             ->label('Send test')
             ->icon('heroicon-o-paper-airplane')
             ->color('gray')
+            ->visible(fn (): bool => ! config('newsletter.paused'))
             ->schema([
                 TextInput::make('email')
                     ->label('Send to')
@@ -155,7 +156,7 @@ class NewslettersTable
                 .' confirmed '.($record->confirmedCount() === 1 ? 'subscriber' : 'subscribers')
                 .' will receive it. Sending cannot be undone.')
             ->modalSubmitActionLabel('Send now')
-            ->visible(fn (Newsletter $record): bool => $record->isDraft() && config('newsletter.allow_real_sends'))
+            ->visible(fn (Newsletter $record): bool => $record->isDraft() && config('newsletter.allow_real_sends') && ! config('newsletter.paused'))
             ->action(function (Newsletter $record): void {
                 try {
                     $result = NewsletterDelivery::sendToSubscribers($record);

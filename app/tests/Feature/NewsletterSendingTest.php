@@ -33,6 +33,31 @@ class NewsletterSendingTest extends TestCase
         NewsletterDelivery::sendToSubscribers($newsletter);
     }
 
+    public function test_a_paused_newsletter_cannot_be_sent_or_tested(): void
+    {
+        config([
+            'newsletter.paused' => true,
+            'newsletter.allow_real_sends' => true,
+        ]);
+
+        $newsletter = Newsletter::create(['subject' => 'Paused issue', 'template' => 'digest']);
+        Subscriber::create(['email' => 'reader@example.com', 'status' => 'confirmed']);
+
+        try {
+            NewsletterDelivery::sendToSubscribers($newsletter);
+            $this->fail('A paused newsletter must not send to subscribers.');
+        } catch (RuntimeException $exception) {
+            $this->assertSame('The newsletter is paused.', $exception->getMessage());
+        }
+
+        try {
+            NewsletterDelivery::sendTest($newsletter, 'owner@example.com');
+            $this->fail('A paused newsletter must not send a test.');
+        } catch (RuntimeException $exception) {
+            $this->assertSame('The newsletter is paused.', $exception->getMessage());
+        }
+    }
+
     public function test_it_sends_once_per_confirmed_subscriber_and_records_deliveries(): void
     {
         config([

@@ -171,7 +171,7 @@ Then open `http://127.0.0.1:8081/`. On Linux, `host.docker.internal` requires `-
 
 ## 8a. Newsletter
 
-> `NEWSLETTER_PAUSED` defaults to true: the signup dialog and route are off. Set it to false only when resuming.
+> `NEWSLETTER_PAUSED` defaults to true: the signup dialog and route are off and the panel's test/list send actions are hidden. Set it to false only when resuming.
 
 > **Paused 12 December 2026.** Do not enable Resend or send from Jaribu until the owner resumes the work. Delivery was never enabled there; the build is on the `jaribu` branch and the Trello card is `Newsletter (paused)` in Ideas.
 
