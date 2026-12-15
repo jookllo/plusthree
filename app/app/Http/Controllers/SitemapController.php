@@ -17,6 +17,7 @@ class SitemapController extends Controller
             ['loc' => route('jobs.fellowships'), 'lastmod' => null],
             ['loc' => route('jobs.other'), 'lastmod' => null],
             ['loc' => route('blog.index'), 'lastmod' => null],
+            ['loc' => route('faq'), 'lastmod' => null],
         ];
 
         JobListing::query()
@@ -87,6 +88,7 @@ class SitemapController extends Controller
             'Fellowships: '.route('jobs.fellowships'),
             'Other opportunities: '.route('jobs.other'),
             'Blog: '.route('blog.index'),
+            'FAQ: '.route('faq'),
             'Sitemap: '.route('sitemap'),
             '',
             '## Attribution',

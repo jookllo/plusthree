@@ -40,6 +40,9 @@ Route::post('/for-employers', [EmployerEnquiryController::class, 'store'])
     ->middleware('throttle:6,1')
     ->name('employers.store');
 
+Route::view('/faq', 'faq')->name('faq');
+Route::view('/report', 'report')->name('report');
+
 Route::get('/blog', [ArticleController::class, 'index'])->name('blog.index');
 Route::get('/blog/category/{slug}', [CategoryController::class, 'show'])->name('blog.category');
 Route::get('/blog/{slug}/preview', [ArticleController::class, 'preview'])
