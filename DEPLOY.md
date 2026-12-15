@@ -169,6 +169,11 @@ docker run --rm -p 8081:80 \
 
 Then open `http://127.0.0.1:8081/`. On Linux, `host.docker.internal` requires `--add-host=host.docker.internal:host-gateway`.
 
+## 8b. Seasonal theme and public pages
+
+- `HOLIDAY_THEME` is unset by default: the ribbon and footer note run automatically from 1 December to 6 January (Africa/Nairobi). Set `true` to force them or `false` to hide them. No build step is needed.
+- `/faq` and `/report` are static pages linked from the About accordion and the footer. Reporting is `noindex` and stays out of the sitemap until it carries real results; FAQ is indexable.
+
 ## 9. Known limits of this deployment
 
 - Single container, no queue worker, no scheduler — none are needed yet.
